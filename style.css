@@ -1,59 +1,97 @@
 :root {
-    --primary-bg: #faf9f6;
-    --primary-text: #263238;
+    --primary-bg: #f7f7f2;
+    --surface: #fff;
+    --primary-text: #1e302e;
+    --muted-text: #586965;
+    --accent: #176b61;
+    --accent-dark: #104c46;
+    --border: #dce5df;
     --standard-gap: 40px;
-    --accent: #287c78;
-    --border: #dce3df;
+    --shadow: 0 12px 30px rgb(30 48 46 / 8%);
 }
 
+/*
+AI prompt (CSS only):
+Using only style.css, elevate the existing portfolio's visual design while
+preserving its HTML and content. Keep the layout mobile-first; use Flexbox for
+the one-dimensional navigation/header and CSS Grid for the project cards.
+Create a polished, readable, cohesive style with refined color contrast,
+clear type hierarchy, comfortable spacing, subtle card depth, and responsive
+behavior across more than three min-width breakpoints. Keep the projects in a
+two-column layout on wider screens. Preserve accessible keyboard focus and
+respect reduced-motion preferences. Do not invent page content or change HTML.
+
+Output:
+The stylesheet below applies a restrained evergreen-and-ivory palette, a
+featured introduction, pill-style navigation, elevated project cards, and
+consistent image crops. Its mobile-first Flexbox and Grid layouts adapt at
+30rem, 42rem, 60rem, 76rem, and 90rem; wide project layouts remain two columns.
+*/
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    min-width: 320px;
     margin: 0;
-    font-family: sans-serif;
-    line-height: 1.7;
-    background: var(--primary-bg);
+    background:
+        radial-gradient(ellipse at top left, rgb(23 107 97 / 6%), transparent 38rem),
+        var(--primary-bg);
     color: var(--primary-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
 a {
     color: var(--accent);
     text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    color: var(--accent-dark);
 }
 
 a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: 3px solid #d39e45;
+    outline-offset: 4px;
+    border-radius: 3px;
 }
 
 header {
-    padding: 24px;
-    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    border-bottom: 1px solid rgb(220 229 223 / 80%);
+    background: rgb(255 255 255 / 86%);
 }
 
 header > a {
     display: block;
     width: fit-content;
-    margin: 0 auto 20px;
+    margin: 0 auto 18px;
 }
 
 header img {
     display: block;
-    width: min(100%, 300px);
+    width: min(100%, 260px);
     height: auto;
 }
 
 nav {
-    padding: 12px 16px;
-    background: #f0f2ee;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f4f7f3;
 }
 
 nav ul {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -61,132 +99,179 @@ nav ul {
 
 nav a {
     display: block;
-    padding: 6px 8px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    color: var(--primary-text);
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
 }
 
-nav a:hover {
-    color: var(--accent);
+nav a:hover,
+nav a:focus-visible {
+    background: var(--accent);
+    color: #fff;
 }
 
 main {
-    width: min(100%, 960px);
+    width: min(100%, 1120px);
     margin: 0 auto;
-    padding: 24px;
+    padding: 24px 20px;
 }
 
 section {
     margin: var(--standard-gap) 0;
-    padding-bottom: 24px;
+    padding-bottom: 32px;
     border-bottom: 1px solid var(--border);
 }
 
+main > section:first-child {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 24px;
+    border: 1px solid #d2e4dc;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #eaf3ed, #fff 78%);
+    box-shadow: var(--shadow);
+}
+
+main > section:first-child::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: var(--accent);
+    content: "";
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
 h1 {
-    font-size: clamp(2rem, 8vw, 2.5rem);
-    line-height: 1.15;
+    max-width: 22ch;
+    margin: 0;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.13;
+}
+
+h1 a {
+    color: var(--accent-dark);
+    text-decoration-color: #a4c9b8;
+    text-decoration-thickness: 2px;
 }
 
 h2 {
-    margin-bottom: 12px;
-    color: var(--accent);
+    margin: 0 0 16px;
+    color: var(--accent-dark);
+    font-size: clamp(1.65rem, 4vw, 2.1rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
 }
 
 h3 {
-    margin-bottom: 8px;
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    line-height: 1.3;
 }
 
 p {
-    color: #59666a;
-}
-
-#projects article {
-    min-width: 0;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: #fff;
-}
-
-/*
-AI prompt (CSS only):
-In style.css only, make every image inside a project card display at the same
-size and fit consistently within its card. Do not change HTML or affect the
-header portrait.
-
-Output:
-The following rule gives project images a full-width 16:9 frame and crops
-images consistently with object-fit: cover.
-*/
-#projects article img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-#projects article h3 {
-    color: var(--primary-text);
-}
-
-.wayfinder {
-    padding: 16px;
-    background: #e7f0ed;
-    border-left: 4px solid var(--accent);
-}
-
-#menu {
-    background: #f0f2ee;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 6px;
-}
-
-footer {
-    padding: 24px;
-    color: #59666a;
-    text-align: center;
-}
-
-/*
-AI prompt (CSS only):
-In style.css only, create a mobile-first responsive layout for this existing
-portfolio without changing or proposing edits to any HTML. Use Flexbox for the
-one-dimensional header/navigation arrangement, and use CSS Grid for the
-two-dimensional project-card layout. Start with readable small-screen styles,
-then add at least three min-width breakpoints that progressively adapt the
-navigation, header, content width, and project grid as more space is available.
-Keep the existing color variables, accessible focus styling, and simple visual
-style. Do not assume extra page content or add decorative imagery.
-
-Output:
-The CSS rules immediately below are the generated responsive layout output:
-they use a vertically stacked mobile navigation, a horizontal Flexbox
-navigation at 42rem, a side-by-side header at 60rem, and a project grid that
-grows from one to two to three columns at 42rem and 76rem. The media queries
-are mobile-first and use min-width.
-*/
-nav ul {
-    display: flex;
+    max-width: 68ch;
+    color: var(--muted-text);
 }
 
 #projects .articles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 18px;
 }
 
-@media (min-width: 42rem) {
+#projects article {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 5px 16px rgb(30 48 46 / 6%);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+#projects article:hover {
+    transform: translateY(-4px);
+    border-color: #b7d2c5;
+    box-shadow: 0 14px 30px rgb(30 48 46 / 12%);
+}
+
+#projects article img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.wayfinder {
+    border-left: 4px solid var(--accent);
+}
+
+#menu {
+    background: #f4f7f3;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+address {
+    font-style: normal;
+}
+
+footer {
+    padding: 24px 20px 36px;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+@media (min-width: 30rem) {
+    header {
+        padding: 24px;
+    }
+
     nav ul {
         flex-direction: row;
         justify-content: center;
-        gap: 24px;
+        gap: 8px;
+    }
+
+    nav a {
+        padding-inline: 16px;
+    }
+
+    main > section:first-child {
+        padding: 34px 30px;
+    }
+}
+
+@media (min-width: 42rem) {
+    main {
+        padding: 32px 28px;
     }
 
     #projects .articles {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
+    }
+
+    #projects article {
+        padding: 18px;
     }
 }
 
@@ -195,21 +280,22 @@ nav ul {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 32px;
-        padding: 24px max(24px, calc((100% - 1100px) / 2));
+        gap: 36px;
+        padding: 22px max(28px, calc((100% - 1120px) / 2));
     }
 
     header > a {
-        flex: 0 1 220px;
+        flex: 0 1 210px;
         margin: 0;
     }
 
     header img {
-        width: 220px;
+        width: 210px;
     }
 
     nav {
         flex: 1;
+        max-width: 580px;
     }
 
     nav ul {
@@ -217,14 +303,55 @@ nav ul {
     }
 
     main {
-        width: min(100%, 1100px);
-        padding: 40px 32px;
+        padding: 40px 36px;
+    }
+
+    section {
+        margin: 52px 0;
+        padding-bottom: 40px;
+    }
+
+    main > section:first-child {
+        padding: 48px;
+        border-radius: 24px;
     }
 }
 
 @media (min-width: 76rem) {
     #projects .articles {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
+    }
+
+    #projects article {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    #projects article h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (min-width: 90rem) {
+    main {
+        padding-inline: 48px;
+    }
+
+    main > section:first-child {
+        padding: 56px 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
