@@ -8,6 +8,64 @@
     --border: #dce5df;
     --standard-gap: 40px;
     --shadow: 0 12px 30px rgb(30 48 46 / 8%);
+    --card-shadow: 0 5px 16px rgb(30 48 46 / 6%);
+    --card-shadow-hover: 0 14px 30px rgb(30 48 46 / 12%);
+    --bg-glow: rgb(23 107 97 / 6%);
+    --header-bg: rgb(255 255 255 / 86%);
+    --header-border: rgb(220 229 223 / 80%);
+    --nav-bg: #f4f7f3;
+    --on-accent: #fff;
+    --hero-start: #eaf3ed;
+    --hero-border: #d2e4dc;
+    --card-hover-border: #b7d2c5;
+    --link-underline: #a4c9b8;
+    --focus-ring: #d39e45;
+    color-scheme: light;
+}
+
+/*
+AI prompt (JavaScript lab):
+Add JavaScript interactivity to this portfolio without changing its content.
+1) In a separate local script.js, build an accessible dark/light mode toggle
+   that remembers the visitor's choice, defaults to their system preference,
+   and swaps a sun/moon icon. Add CSS rules for the inverse (dark) palette by
+   turning the hard-coded colors into custom properties.
+2) Add a 3rd-party library (ScrollReveal via CDN) that reveals the sections
+   and project cards as you scroll. Make sure it does not conflict with the
+   theme toggle or the cards' CSS hover effect, and skip it for visitors who
+   prefer reduced motion.
+3) Style the toggle as a pill that matches the existing evergreen-and-ivory
+   navigation so both features fit the site's design.
+
+Output:
+The [data-theme="dark"] block below redefines the palette tokens as a deep
+evergreen-and-charcoal scheme; .theme-toggle styles the new header button.
+script.js sets data-theme on <html>, stores the choice in localStorage, and
+runs ScrollReveal with cleanup enabled so card hover transforms keep working.
+*/
+
+:root[data-theme="dark"] {
+    --primary-bg: #0f1716;
+    --surface: #16211f;
+    --primary-text: #e4ece8;
+    --muted-text: #a6b6b1;
+    --accent: #5cc2b3;
+    --accent-dark: #8fd9cc;
+    --border: #2a3a37;
+    --shadow: 0 12px 30px rgb(0 0 0 / 35%);
+    --card-shadow: 0 5px 16px rgb(0 0 0 / 30%);
+    --card-shadow-hover: 0 14px 30px rgb(0 0 0 / 45%);
+    --bg-glow: rgb(92 194 179 / 8%);
+    --header-bg: rgb(19 29 27 / 92%);
+    --header-border: rgb(42 58 55 / 80%);
+    --nav-bg: #1b2725;
+    --on-accent: #0f1716;
+    --hero-start: #183330;
+    --hero-border: #2c4a45;
+    --card-hover-border: #3f6c64;
+    --link-underline: #3f7d72;
+    --focus-ring: #e6b866;
+    color-scheme: dark;
 }
 
 /*
@@ -39,12 +97,13 @@ body {
     min-width: 320px;
     margin: 0;
     background:
-        radial-gradient(ellipse at top left, rgb(23 107 97 / 6%), transparent 38rem),
+        radial-gradient(ellipse at top left, var(--bg-glow), transparent 38rem),
         var(--primary-bg);
     color: var(--primary-text);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
+    transition: background-color 250ms ease, color 250ms ease;
 }
 
 a {
@@ -58,15 +117,15 @@ a:hover {
 }
 
 a:focus-visible {
-    outline: 3px solid #d39e45;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 4px;
     border-radius: 3px;
 }
 
 header {
     padding: 20px;
-    border-bottom: 1px solid rgb(220 229 223 / 80%);
-    background: rgb(255 255 255 / 86%);
+    border-bottom: 1px solid var(--header-border);
+    background: var(--header-bg);
 }
 
 header > a {
@@ -85,7 +144,7 @@ nav {
     padding: 8px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #f4f7f3;
+    background: var(--nav-bg);
 }
 
 nav ul {
@@ -112,7 +171,7 @@ nav a {
 nav a:hover,
 nav a:focus-visible {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 main {
@@ -131,9 +190,9 @@ main > section:first-child {
     position: relative;
     overflow: hidden;
     padding: 28px 24px;
-    border: 1px solid #d2e4dc;
+    border: 1px solid var(--hero-border);
     border-radius: 20px;
-    background: linear-gradient(135deg, #eaf3ed, #fff 78%);
+    background: linear-gradient(135deg, var(--hero-start), var(--surface) 78%);
     box-shadow: var(--shadow);
 }
 
@@ -164,7 +223,7 @@ h1 {
 
 h1 a {
     color: var(--accent-dark);
-    text-decoration-color: #a4c9b8;
+    text-decoration-color: var(--link-underline);
     text-decoration-thickness: 2px;
 }
 
@@ -199,14 +258,14 @@ p {
     border: 1px solid var(--border);
     border-radius: 16px;
     background: var(--surface);
-    box-shadow: 0 5px 16px rgb(30 48 46 / 6%);
+    box-shadow: var(--card-shadow);
     transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 #projects article:hover {
     transform: translateY(-4px);
-    border-color: #b7d2c5;
-    box-shadow: 0 14px 30px rgb(30 48 46 / 12%);
+    border-color: var(--card-hover-border);
+    box-shadow: var(--card-shadow-hover);
 }
 
 #projects article img {
@@ -222,7 +281,52 @@ p {
 }
 
 #menu {
-    background: #f4f7f3;
+    background: var(--nav-bg);
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px auto 0;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--nav-bg);
+    color: var(--primary-text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
 }
 
 img {
@@ -300,6 +404,11 @@ footer {
 
     nav ul {
         justify-content: flex-end;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+        margin: 0;
     }
 
     main {
