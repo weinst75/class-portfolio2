@@ -464,3 +464,23 @@ footer {
         animation-iteration-count: 1 !important;
     }
 }
+
+/*
+AI prompt (Claude Code, case study pages):
+Show "Step 1:", "Step 2:", etc. in front of each item in the My Process list.
+*/
+#process ol {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+#process ol li {
+    counter-increment: step;
+}
+
+#process ol li::before {
+    color: var(--accent);
+    font-weight: 700;
+    content: "Step " counter(step) ": ";
+}
